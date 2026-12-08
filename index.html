@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Song Sang Hyuk · Software Developer</title>
+    <meta
+      name="description"
+      content="송상혁의 개발 포트폴리오. 개인 및 팀 프로젝트에서 구현한 기능과 문제 해결 과정을 소개합니다."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Song Sang Hyuk · Software Developer" />
+    <meta
+      property="og:description"
+      content="송상혁의 개발 프로젝트와 구현 기록"
+    />
+    <meta property="og:locale" content="ko_KR" />
+    <script>
+      try {
+        const s = localStorage.getItem("ssh-theme");
+        document.documentElement.dataset.theme =
+          s === "dark" || s === "light"
+            ? s
+            : matchMedia("(prefers-color-scheme:dark)").matches
+              ? "dark"
+              : "light";
+      } catch {
+        document.documentElement.dataset.theme = matchMedia(
+          "(prefers-color-scheme:dark)",
+        ).matches
+          ? "dark"
+          : "light";
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@font-face {
+  font-family: Inter;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bg: #fafafa;
+  --surface: #fff;
+  --surface2: #f1f1ef;
+  --ink: #222;
+  --soft: #666;
+  --muted: #696969;
+  --line: #e5e5e5;
+  --accent: #222;
+  --mono: "JetBrains Mono", monospace;
+  --width: min(88%, 1240px);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #222;
+  --surface: #2a2a2a;
+  --surface2: #333;
+  --ink: #ddd;
+  --soft: #aaa;
+  --muted: #888;
+  --line: #404040;
+  --accent: #ddd;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.65 Inter,
+    "Pretendard Variable",
+    -apple-system,
+    sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.17;
+}
+h1 {
+  letter-spacing: -0.065em;
+  font-weight: 640;
+}
+h2 {
+  font-size: clamp(1.65rem, 3vw, 2.6rem);
+  letter-spacing: -0.06em;
+  font-weight: 620;
+}
+h3 {
+  letter-spacing: -0.04em;
+  font-weight: 610;
+}
+p {
+  line-height: 1.8;
+}
+a,
+button {
+  color: inherit;
+  font: inherit;
+}
+a {
+  text-decoration: none;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+button:active {
+  transform: translateY(1px);
+}
+a svg {
+  transition: transform 0.2s;
+}
+a:hover svg {
+  transform: translate(2px, -1px);
+}
+small {
+  color: var(--soft);
+  font-size: 0.86rem;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+@media (max-width: 767px) {
+  :root {
+    --width: calc(100% - 36px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

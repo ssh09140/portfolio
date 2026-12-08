@@ -50,7 +50,7 @@ npm run preview
 4. `links.github`, `links.demo`, `links.api`, `links.docs`는 확인한 HTTP(S) 주소만 입력합니다. 등록 전에는 해당 링크를 숨깁니다.
 5. 기능은 `features`에서 구현·기획·진행 중·확인 전, 본인·팀을 구분합니다. 프로젝트 배경, 담당 역할, 기술 선택 이유, 시스템 구성, 회고는 관련 자료가 있을 때 추가합니다. 문제 해결 기록은 `issues`의 문제, 원인, 해결, 결과, 배운 점 항목을 사용합니다.
 
-DeskPick 대표 이미지와 회원가입 갤러리는 실제 프로젝트의 `docs/screenshots` 자료입니다. 배포 및 가이드 주소와 구현 내용은 해당 프로젝트 README를 기준으로 작성했습니다. Teample과 Kiosk는 이미지 등록 전까지 텍스트 표지를 사용합니다. DealBridge는 초기값 `visible: false`이며 담당 기능별 상태를 확인한 뒤 공개할 수 있습니다.
+DeskPick 대표 이미지와 회원가입 갤러리는 실제 프로젝트의 `docs/screenshots` 자료입니다. 배포 및 가이드 주소와 구현 내용은 해당 프로젝트 README를 기준으로 작성했습니다. Teample과 Kiosk는 이미지 등록 전까지 텍스트 표지를 사용합니다. DealBridge는 진행 중인 팀 프로젝트로 표시하며, 상세 페이지에 인증·소켓 담당 범위와 신규 업체 조회, 신고·차단 구현 내용을 정리했습니다.
 
 ## 디자인 수정
 
@@ -77,4 +77,4 @@ Pages 프로젝트의 Custom domains에서 사용할 도메인을 연결하고 �
 - 본인 이메일, GitHub 프로필과 저장소, 기술 블로그 URL
 - 실제 이력서 PDF, 공개할 학교·교육기관·경력·자격증
 - Teample·Kiosk의 스크린샷, 배포 링크, 정확한 개인 담당 범위
-- DealBridge 공개 시점과 기능별 최종 진행 상태
+- DealBridge의 최종 개발 기간과 공개 가능한 스크린샷

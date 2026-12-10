@@ -19,7 +19,7 @@ export default function Resume() {
         <div className={s.resumeActions}>
           <button className={s.inline} onClick={() => window.print()}>
             <Printer size={16} />
-            인쇄
+            인쇄 / PDF 저장
           </button>
           {profile.resumePdf && (
             <>
@@ -42,7 +42,10 @@ export default function Resume() {
         <p>{profile.summary}</p>
         <Tags names={profile.core} />
       </div>
-      <Entries title="Education" entries={education} />
+      <Entries
+        title="Education"
+        entries={[{ title: profile.major + " 전공" }, ...education]}
+      />
       <Entries title="Experience" entries={experience} />
       <Entries
         title="Certifications"
@@ -58,7 +61,7 @@ export default function Resume() {
           {published.map((p) => (
             <div className={s.entry} key={p.slug}>
               <h3>
-                <Link to={"/projects/" + p.slug}>{p.title}</Link>
+                <Link to={"/#project-" + p.slug}>{p.title}</Link>
               </h3>
               <small>
                 {p.dates} · {p.type}

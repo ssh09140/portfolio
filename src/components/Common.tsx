@@ -1,7 +1,5 @@
-import { useEffect, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
 import { profile, type Entry } from "../data/profile";
 import { type Project } from "../data/projects";
 import s from "../styles/Site.module.css";
@@ -23,18 +21,6 @@ export function useMeta(title: string, description = profile.summary) {
       .querySelector('meta[property="og:description"]')
       ?.setAttribute("content", description);
   }, [title, description]);
-}
-export function Reveal({ children }: { children: ReactNode }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0.85, y: 8 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.35 }}
-    >
-      {children}
-    </motion.div>
-  );
 }
 export function safeUrl(url?: string, email = false) {
   if (!url) return undefined;
@@ -86,48 +72,6 @@ export function Tags({ names }: { names: string[] }) {
     </ul>
   );
 }
-export function Cover({ project }: { project: Project }) {
-  const shot = project.images[0];
-  return shot ? (
-    <div className={s.cover}>
-      <img src={shot.src} alt={shot.alt} loading="lazy" />
-    </div>
-  ) : (
-    <div
-      className={s.placeholder}
-      aria-label={project.title + " 프로젝트 표지"}
-    >
-      <span>{project.category}</span>
-      <b>{project.title}</b>
-    </div>
-  );
-}
-export function ProjectCard({ project }: { project: Project }) {
-  return (
-    <article className={s.card}>
-      <Link
-        className={s.imageLink}
-        to={"/projects/" + project.slug}
-        aria-label={project.title + " 상세 보기"}
-      >
-        <Cover project={project} />
-      </Link>
-      <div className={s.cardMeta}>
-        <span>{project.type}</span>
-        <span>{project.dates}</span>
-      </div>
-      <h3>
-        <Link to={"/projects/" + project.slug}>
-          {project.title}
-          <ArrowUpRight size={22} />
-        </Link>
-      </h3>
-      <p>{project.summary}</p>
-      <Tags names={project.tech} />
-      <ProjectLinks project={project} />
-    </article>
-  );
-}
 export function Entries({
   title,
   entries,
@@ -151,10 +95,10 @@ export function Entries({
     </section>
   );
 }
-export function ContactLinks() {
+export function ContactLinks({ contacts = profile.contacts }: { contacts?: typeof profile.contacts }) {
   return (
     <>
-      {profile.contacts.map((c) => (
+      {contacts.map((c) => (
         <External key={c.label} label={c.label} url={c.url} />
       ))}
     </>

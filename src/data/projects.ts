@@ -15,7 +15,7 @@ export interface Project {
   teamSize?: number;
   status: "completed" | "in-progress" | "unknown";
   visible: boolean;
-  featured: boolean;
+  contribution?: string;
   tech: string[];
   images: Shot[];
   background?: string;
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     dates: "2026.10.25 — 2026.11.09",
     status: "completed",
     visible: true,
-    featured: true,
+    contribution: "서비스 기획부터 실제 치수 기반 2D 배치와 구성 저장까지 구현했습니다.",
     tech: ["React", "Supabase"],
     images: [
       {
@@ -86,7 +86,6 @@ export const projects: Project[] = [
     dates: "2026.03.01 — 2026.06.01",
     status: "completed",
     visible: true,
-    featured: true,
     tech: ["React", "Express", "Socket.IO", "KT Cloud"],
     images: [],
     features: [
@@ -120,7 +119,6 @@ export const projects: Project[] = [
     dates: "2025.09.01 — 2025.12.01",
     status: "completed",
     visible: true,
-    featured: true,
     tech: ["React Native", "Expo", "Express", "PostgreSQL"],
     images: [],
     features: [
@@ -143,7 +141,7 @@ export const projects: Project[] = [
     dates: "2026.11 — 진행 중",
     status: "in-progress",
     visible: true,
-    featured: false,
+    contribution: "국세청 API로 사업자 정보를 검증하고, 검증을 통과하면 계정과 업체 정보를 함께 저장하도록 구현했습니다. 세션 로그인과 채팅 소켓의 인증 처리를 맡았고, 메인에는 신규 업체 4곳을, 업체 상세에는 신고·차단 기능을 추가했습니다.",
     tech: ["React", "Java", "Spring Boot", "Spring Security", "JPA", "MySQL", "WebSocket", "STOMP"],
     images: [],
     role: "4인 팀에서 인증, React 공통 기반, 채팅 소켓 연결과 보안을 맡았습니다. 회원가입·로그인 화면과 API를 연결했고, 메인 페이지의 신규 업체 목록과 업체 상세의 신고·차단 기능을 프론트엔드부터 서버까지 구현했습니다.",

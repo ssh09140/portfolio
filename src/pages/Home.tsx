@@ -1,21 +1,14 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
-import { profile } from "../data/profile";
-import { published } from "../data/projects";
-import {
-  ContactLinks,
-  External,
-  ProjectCard,
-  Reveal,
-  safeUrl,
-  useMeta,
-} from "../components/Common";
+import { certifications, education, profile, skills } from "../data/profile";
+import { External, useMeta } from "../components/Common";
+import ProjectList from "../components/ProjectList";
 import s from "../styles/Site.module.css";
 
 export default function Home() {
   useMeta(profile.english);
-  const featured = published.filter((p) => p.featured).slice(0, 3);
+  const { hash } = useLocation();
   return (
     <>
       <section className={s.hero}>
@@ -34,10 +27,10 @@ export default function Home() {
           <p className={s.heroRole}>{profile.role}</p>
           <p className={s.heroCopy}>{profile.headline}</p>
           <div className={s.actions}>
-            <Link className={s.primary} to="/projects">
+            <Link className={s.primary} to="/#portfolio">
               View Projects <ArrowRight size={16} />
             </Link>
-            <Link className={s.inline} to="/about">
+            <Link className={s.inline} to="/#about">
               About Me
             </Link>
             <External
@@ -58,46 +51,91 @@ export default function Home() {
             <dt>Stack</dt>
             <dd>{profile.core.join(" / ")}</dd>
           </dl>
-          <Link className={s.inline} to="/resume">
-            Resume <ArrowRight size={14} />
-          </Link>
         </aside>
       </section>
-      <section className={s.block}>
-        <div className={s.sectionHead}>
-          <h2>Selected Projects</h2>
-          <Link className={s.inline} to="/projects">
-            View All Projects <ArrowRight size={16} />
-          </Link>
+      <section
+        id="about"
+        className={s.row}
+        tabIndex={-1}
+        aria-labelledby="about-title"
+      >
+        <h2 id="about-title">About Me</h2>
+        <div>
+          <p>{profile.introduction}</p>
+          <dl className={s.credentials}>
+            <dt>전공</dt>
+            <dd>{profile.major}</dd>
+            {education.length > 0 && (
+              <>
+                <dt>교육</dt>
+                <dd>
+                  {education.map((entry) => (
+                    <div key={entry.title}>
+                      {entry.title} <small>{entry.date}</small>
+                    </div>
+                  ))}
+                </dd>
+              </>
+            )}
+            {certifications.length > 0 && (
+              <>
+                <dt>자격증</dt>
+                <dd>
+                  {certifications.map((cert) => (
+                    <div key={cert.name}>
+                      {cert.name} <small>{cert.date}</small>
+                    </div>
+                  ))}
+                </dd>
+              </>
+            )}
+          </dl>
+          <div className={s.actions}>
+            <Link className={s.inline} to="/resume">
+              이력서 보기 <ArrowRight size={14} />
+            </Link>
+            {profile.resumePdf && (
+              <a
+                className={s.inline}
+                href={profile.resumePdf}
+                target="_blank"
+                rel="noreferrer"
+              >
+                PDF 보기 ↗
+              </a>
+            )}
+          </div>
         </div>
-        <div className={s.selected}>
-          {featured.map((p) => (
-            <Reveal key={p.slug}>
-              <ProjectCard project={p} />
-            </Reveal>
+      </section>
+      <section
+        id="skills"
+        className={s.row}
+        tabIndex={-1}
+        aria-labelledby="skills-title"
+      >
+        <h2 id="skills-title">Skills</h2>
+        <div>
+          {skills.map(({ group, items }) => (
+            <div className={s.skillGroup} key={group}>
+              <h3>{group}</h3>
+              <ul className={s.tags}>
+                {items.map(({ name }) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </section>
-      <Reveal>
-        <section className={s.row}>
-          <h2>About</h2>
-          <div>
-            <p>{profile.summary}</p>
-            <p>{profile.value}</p>
-            <Link className={s.inline} to="/about">
-              About Me <ArrowRight size={15} />
-            </Link>
-          </div>
-        </section>
-      </Reveal>
-      {profile.contacts.some((c) => safeUrl(c.url, true)) && (
-        <section className={s.row}>
-          <h2>Contact</h2>
-          <div className={s.actions}>
-            <ContactLinks />
-          </div>
-        </section>
-      )}
+      <section
+        id="portfolio"
+        className={s.block}
+        tabIndex={-1}
+        aria-labelledby="portfolio-title"
+      >
+        <h2 id="portfolio-title">Portfolio</h2>
+        <ProjectList key={hash.startsWith("#project-") ? hash : "list"} />
+      </section>
     </>
   );
 }

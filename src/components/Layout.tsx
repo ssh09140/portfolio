@@ -1,18 +1,26 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowUp, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, ArrowUp, Menu, Moon, Sun, X } from "lucide-react";
 import { profile } from "../data/profile";
-import { ContactLinks } from "./Common";
+import { ContactLinks, External } from "./Common";
 import s from "../styles/Site.module.css";
+
+const sections = [
+  { id: "about", label: "About Me" },
+  { id: "skills", label: "Skills" },
+  { id: "portfolio", label: "Portfolio" },
+  { id: "contact", label: "Contact" },
+];
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [dark, setDark] = useState(
     document.documentElement.dataset.theme === "dark",
   );
   const [open, setOpen] = useState(false);
-  const location = useLocation(),
-    toggle = useRef<HTMLButtonElement>(null),
-    previousPath = useRef(location.pathname);
+  const location = useLocation();
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [active, setActive] = useState("");
+  const isHome = location.pathname === "/";
   useEffect(() => {
     const media = matchMedia("(prefers-color-scheme:dark)");
     const sync = () => {
@@ -38,14 +46,52 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       window.removeEventListener("storage", sync);
     };
   }, []);
-  useEffect(() => {
-    if (previousPath.current !== location.pathname) {
-      setOpen(false);
+  useLayoutEffect(() => {
+    setOpen(false);
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    } else {
       window.scrollTo({ top: 0, behavior: "instant" });
       document.getElementById("main")?.focus({ preventScroll: true });
-      previousPath.current = location.pathname;
     }
-  }, [location.pathname]);
+  }, [location.key, location.hash]);
+
+  useEffect(() => {
+    if (!isHome) return;
+    const targets = sections.flatMap(({ id }) => {
+      const section = document.getElementById(id);
+      return section ? [section] : [];
+    });
+    const update = () => {
+      const marker =
+        parseFloat(
+          getComputedStyle(document.documentElement).scrollPaddingTop,
+        ) + 2;
+      let current = "";
+      for (const target of targets) {
+        if (target.getBoundingClientRect().top <= marker) current = target.id;
+      }
+      if (
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2
+      ) {
+        current = "contact";
+      }
+      setActive(current);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [isHome]);
   const changeTheme = () => {
     const theme = dark ? "light" : "dark";
     document.documentElement.dataset.theme = theme;
@@ -82,15 +128,25 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </Link>
           <div className={s.navTools}>
             <nav id="main-nav" data-open={open} aria-label="메인 메뉴">
-              {["About", "Projects", "Resume"].map((label) => (
-                <NavLink
+              {sections.map(({ id, label }) => (
+                <Link
+                  key={id}
+                  to={"/#" + id}
+                  aria-current={
+                    isHome && active === id ? "location" : undefined
+                  }
                   onClick={() => setOpen(false)}
-                  key={label}
-                  to={"/" + label.toLowerCase()}
                 >
                   {label}
-                </NavLink>
+                </Link>
               ))}
+              <NavLink
+                className={s.resumeNav}
+                to="/resume"
+                onClick={() => setOpen(false)}
+              >
+                Resume <ArrowUpRight size={14} aria-hidden="true" />
+              </NavLink>
             </nav>
             <button
               className={s.icon}
@@ -115,27 +171,26 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <main id="main" tabIndex={-1} className={s.main}>
         {children}
       </main>
-      <footer className={s.footer}>
-        <span>
-          © {new Date().getFullYear()} {profile.english}
-        </span>
-        <div className={s.actions}>
-          <ContactLinks />
-          <button
-            onClick={() => {
-              window.scrollTo({
-                top: 0,
-                behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
-                  ? "instant"
-                  : "smooth",
-              });
-              document
-                .querySelector<HTMLAnchorElement>("header a")
-                ?.focus({ preventScroll: true });
-            }}
-          >
+      <footer
+        id="contact"
+        className={s.footer}
+        tabIndex={-1}
+        aria-labelledby="contact-title"
+      >
+        <div className={s.footerContact}>
+          <h2 id="contact-title">Contact</h2>
+          <div className={s.actions}>
+            <ContactLinks contacts={profile.contacts.filter((contact) => contact.label !== "GitHub")} />
+            <External label="카카오톡으로 연락하기" url={profile.kakaoOpenProfile} />
+          </div>
+        </div>
+        <div className={s.footerBase}>
+          <span>
+            © {new Date().getFullYear()} {profile.english}
+          </span>
+          <Link className={s.inline} to={location.pathname}>
             Back to top <ArrowUp size={15} />
-          </button>
+          </Link>
         </div>
       </footer>
     </>

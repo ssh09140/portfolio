@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, X, Expand } from "lucide-react";
 import { type Shot } from "../data/projects";
 import s from "../styles/Site.module.css";
 
 export default function Gallery({ images }: { images: Shot[] }) {
+  const captionId = useId();
   const [index, setIndex] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -18,8 +19,7 @@ export default function Gallery({ images }: { images: Shot[] }) {
   const step = (direction: number) =>
     setIndex((i) => (i + direction + images.length) % images.length);
   return (
-    <section className={s.block}>
-      <h2>Gallery</h2>
+    <div>
       <div className={s.thumbs}>
         {images.map((shot, i) => (
           <button
@@ -40,7 +40,7 @@ export default function Gallery({ images }: { images: Shot[] }) {
       </div>
       <dialog
         ref={dialog}
-        aria-labelledby="photo-caption"
+        aria-labelledby={captionId}
         className={s.dialog}
         onClose={() => opener.current?.focus()}
         onClick={(e) => {
@@ -62,7 +62,7 @@ export default function Gallery({ images }: { images: Shot[] }) {
           </div>
           <img src={current.src} alt={current.alt} />
           <div className={s.sectionHead}>
-            <p id="photo-caption">{current.caption}</p>
+            <p id={captionId}>{current.caption}</p>
             {images.length > 1 && (
               <div className={s.actions}>
                 <button aria-label="이전 이미지" onClick={() => step(-1)}>
@@ -76,6 +76,6 @@ export default function Gallery({ images }: { images: Shot[] }) {
           </div>
         </div>
       </dialog>
-    </section>
+    </div>
   );
 }

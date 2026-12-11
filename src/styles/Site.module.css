@@ -285,6 +285,29 @@
   margin-top: 15px;
   padding-top: 15px;
 }
+.skillLabel {
+  color: var(--soft);
+  font-size: 0.85rem;
+  font-weight: 550;
+}
+.coreSkills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 0.35em;
+  list-style: none;
+  margin: 6px 0 20px;
+  padding: 0 0 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.coreSkills li + li::before {
+  content: "·";
+  color: var(--muted);
+  margin-right: 0.35em;
+}
 .skillGroup {
   display: grid;
   grid-template-columns: minmax(105px, 0.35fr) minmax(0, 1fr);
@@ -294,7 +317,8 @@
 .skillGroup + .skillGroup {
   border-top: 1px solid var(--line);
 }
-.skillGroup h3 {
+.skillGroup h4 {
+  margin: 0;
   font-size: 1rem;
   line-height: 1.6;
 }

@@ -23,6 +23,7 @@ export interface Project {
   role?: string;
   architecture?: string;
   decisions?: string;
+  aiUsage?: string;
   retrospective?: string;
   issues?: {
     title: string;
@@ -71,6 +72,8 @@ export const projects: Project[] = [
       "React 화면에서 배치를 편집하고 Supabase Auth와 PostgreSQL로 회원별 구성을 관리합니다.",
     decisions:
       "제품 위치는 mm 단위로 저장하고 화면 크기에 따라 축척을 계산합니다. 같은 배치를 다른 화면에서도 실제 치수 기준으로 비교할 수 있습니다.",
+    aiUsage:
+      "첫 버전에서는 사용자가 제품을 골라 자기 책상에 놓아 보고, 구매는 판매처에서 하도록 범위를 정했습니다. 이 기준을 담은 기획서를 ChatGPT와 다듬고, 제품 목록과 책상 배치 화면의 데스크톱·모바일 시안을 요청했습니다. 배포 방식도 함께 비교했습니다. 이전 프로젝트에서 서버가 깨어나길 기다렸던 경험과 혼자 부담할 운영비를 고려해 Cloudflare Pages와 Supabase를 선택했습니다.",
     links: {
       demo: "https://deskpick.pages.dev",
       docs: "https://deskpick.pages.dev/guide",

@@ -61,6 +61,12 @@ export default function ProjectList() {
               {!p.decisions && !p.issues?.length && p.architecture && (
                 <p>{p.architecture}</p>
               )}
+              {p.aiUsage && (
+                <div>
+                  <h4>기획과 설계에 AI를 활용한 과정</h4>
+                  <p>{p.aiUsage}</p>
+                </div>
+              )}
               <Tags names={p.tech} />
               <ProjectLinks project={p} />
             </div>

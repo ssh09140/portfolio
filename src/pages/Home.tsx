@@ -115,11 +115,16 @@ export default function Home() {
       >
         <h2 id="skills-title">Skills</h2>
         <div>
+          <h3 className={s.skillLabel}>주력 기술</h3>
+          <ul className={s.coreSkills}>
+            {profile.core.map((name) => <li key={name}>{name}</li>)}
+          </ul>
+          <h3 className={s.skillLabel}>사용 경험</h3>
           {skills.map(({ group, items }) => (
             <div className={s.skillGroup} key={group}>
-              <h3>{group}</h3>
+              <h4>{group}</h4>
               <ul className={s.tags}>
-                {items.map(({ name }) => (
+                {items.filter(({ name }) => !profile.core.includes(name)).map(({ name }) => (
                   <li key={name}>{name}</li>
                 ))}
               </ul>

@@ -393,18 +393,14 @@
   max-height: 420px;
 }
 .features {
-  list-style: none;
-  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-width: 66ch;
+  padding-inline-start: 1.15em;
+  color: var(--soft);
 }
-.features li {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-}
-.features small {
-  white-space: nowrap;
+.features li::marker {
+  color: var(--muted);
 }
 .notes > div {
   margin-top: 18px;
@@ -584,7 +580,6 @@
     align-items: flex-start;
     flex-wrap: wrap;
   }
-  .features li,
   .lineLink {
     flex-wrap: wrap;
   }

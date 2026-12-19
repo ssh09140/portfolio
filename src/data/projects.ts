@@ -5,6 +5,11 @@ export type Feature = {
   status: "구현" | "기획" | "진행 중" | "확인 전";
   owner?: "본인" | "팀";
 };
+
+function implementedFeatures(titles: string[]): Feature[] {
+  return titles.map((title) => ({ title, status: "구현", owner: "본인" }));
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -40,14 +45,15 @@ export const projects: Project[] = [
     slug: "deskpick",
     title: "DeskPick",
     summary:
-      "내 책상에 맞는 제품을 실제 치수로 배치해 보는 데스크 셋업 플래너.",
+      "구매 전에 모니터와 주변기기가 내 책상에 들어갈지 실제 치수로 확인하는 시뮬레이터.",
     category: "데스크테리어",
     type: "Personal",
     dates: "2026.10.25 — 2026.11.09",
     status: "completed",
     visible: true,
-    contribution: "서비스 기획부터 실제 치수 기반 2D 배치와 구성 저장까지 구현했습니다.",
-    tech: ["React", "Supabase"],
+    contribution:
+      "2D 배치 편집기와 계정별 저장 기능을 구현하고, 배포 후 사용자 피드백을 받아 개선했습니다.",
+    tech: ["TypeScript", "React", "Supabase", "PostgreSQL", "Vitest", "Cloudflare Pages"],
     images: [
       {
         src: "/images/projects/deskpick/home.png",
@@ -63,17 +69,24 @@ export const projects: Project[] = [
     background:
       "제품 사진만 보고 모니터와 주변기기가 책상 위에 함께 들어갈지 판단하기 어려웠습니다. 책상과 제품을 같은 축척으로 놓아 구매 전에 크기와 총예산을 확인할 수 있게 했습니다.",
     role: "개인 프로젝트로 서비스 기획과 구현을 담당했습니다.",
-    features: [
-      "제품 탐색과 판매처 연결",
-      "실제 치수 기반 2D 배치·회전",
-      "예상 가격 합계와 책상 구성 저장",
-    ].map((title) => ({ title, status: "구현", owner: "본인" })),
+    features: implementedFeatures([
+      "제품의 크기와 위치를 mm로 저장하고 화면 크기에 맞춰 픽셀로 변환",
+      "편집 중인 배치를 sessionStorage에 보관해 새로고침 후 복원하고, 저장 실패 시 재시도 지원",
+      "회전 후 경계 판정, 편집 이력, 계정별 저장, 3D 미리보기 등을 확인하는 테스트 97개를 Vitest로 작성",
+    ]),
     architecture:
       "React 화면에서 배치를 편집하고 Supabase Auth와 PostgreSQL로 회원별 구성을 관리합니다.",
-    decisions:
-      "제품 위치는 mm 단위로 저장하고 화면 크기에 따라 축척을 계산합니다. 같은 배치를 다른 화면에서도 실제 치수 기준으로 비교할 수 있습니다.",
+    issues: [
+      {
+        title: "드래그 전 위치로 한 번에 되돌리기",
+        problem: "제품을 옮기기 전 위치로 한 번에 돌아가기 어려웠습니다.",
+        cause: "제품을 한 번 옮겨도 드래그 중에는 좌표가 계속 바뀝니다.",
+        solution:
+          "드래그 시작부터 종료까지를 한 작업으로 묶어 최근 50개 작업을 취소하거나 다시 실행할 수 있게 했습니다.",
+      },
+    ],
     aiUsage:
-      "첫 버전에서는 사용자가 제품을 골라 자기 책상에 놓아 보고, 구매는 판매처에서 하도록 범위를 정했습니다. 이 기준을 담은 기획서를 ChatGPT와 다듬고, 제품 목록과 책상 배치 화면의 데스크톱·모바일 시안을 요청했습니다. 배포 방식도 함께 비교했습니다. 이전 프로젝트에서 서버가 깨어나길 기다렸던 경험과 혼자 부담할 운영비를 고려해 Cloudflare Pages와 Supabase를 선택했습니다.",
+      "ChatGPT와 기획서를 다듬으며 제품을 배치한 뒤 판매처로 이동하는 흐름을 데스크톱·모바일 시안으로 구체화했습니다. 첫 접속 지연과 운영비를 고려해 Cloudflare Pages와 Supabase를 선택했습니다. 코드 작성과 리팩터링에도 AI를 활용했고, 제품이 책상 끝에 딱 맞는 경우와 일부가 벗어나는 경우를 나눠 테스트했습니다.",
     links: {
       demo: "https://deskpick.pages.dev",
       docs: "https://deskpick.pages.dev/guide",
@@ -83,31 +96,31 @@ export const projects: Project[] = [
     slug: "teample",
     title: "Teample",
     summary:
-      "팀원의 접속 상태와 실시간 대화를 한곳에서 확인하는 팀 협업 서비스.",
+      "대학 팀 프로젝트의 과제와 일정, 채팅, 공유 자료를 한곳에서 관리하는 협업 서비스.",
     category: "팀 협업",
     type: "Team",
     dates: "2026.03.01 — 2026.06.01",
     status: "completed",
     visible: true,
-    tech: ["React", "Express", "Socket.IO", "KT Cloud"],
+    contribution:
+      "실시간 채팅과 공유 자료실을 만들고, 메시지·과제·파일을 한 번에 검색할 수 있도록 구현했습니다.",
+    tech: ["React", "Express", "Socket.IO", "Prisma", "PostgreSQL", "KT Cloud", "Docker", "Nginx"],
     images: [],
-    features: [
-      {
-        title: "실시간 통신 및 팀원 접속 상태 관리",
-        status: "구현",
-        owner: "팀",
-      },
-    ],
+    features: implementedFeatures([
+      "채팅방에서 각 팀원이 마지막으로 읽은 메시지 ID를 기록해 메시지별 미열람 인원 계산",
+      "Multer로 받은 파일은 KT Cloud Object Storage에 저장하고 원본 파일명, 업로더, 저장 경로는 PostgreSQL에서 관리",
+      "검색 요청 시 서버에서 팀원 여부를 확인하고 해당 프로젝트의 자료만 조회",
+    ]),
     architecture:
-      "React 클라이언트와 Express 서버가 Socket.IO로 실시간 이벤트를 교환합니다. KT Cloud를 활용했습니다.",
+      "React와 Express가 Socket.IO로 메시지를 주고받습니다. 파일을 조회할 때는 Prisma로 저장 경로를 찾고 KT Cloud Object Storage에서 원본을 가져옵니다.",
     issues: [
       {
-        title: "접속 중인 팀원이 화면에 표시되지 않는 문제",
+        title: "접속 중인 팀원이 표시되지 않던 문제",
         problem: "팀 목록에 실제 접속 상태가 제대로 표시되지 않았습니다.",
         cause:
-          "상태를 표시하는 데 필요한 사용자 정보와 팀원 목록의 수신 시점이 채팅 연결 초기화와 어긋났습니다.",
+          "사용자 정보와 팀원 목록을 받기 전에 채팅에 연결하면서 접속 상태가 누락됐습니다.",
         solution:
-          "사용자 정보와 팀원 목록을 모두 받은 뒤 실시간 채팅 연결을 초기화하도록 순서를 변경했습니다.",
+          "두 정보를 모두 받은 뒤 Socket.IO에 연결하도록 순서를 바꿔 해결했습니다.",
         learning:
           "연결과 화면 초기화가 의존하는 데이터를 먼저 확인하는 습관을 갖게 됐습니다.",
       },
@@ -116,19 +129,28 @@ export const projects: Project[] = [
   {
     slug: "kiosk",
     title: "Kiosk",
-    summary: "키오스크 앱과 관리자 웹을 함께 구성한 팀 프로젝트.",
+    summary: "고객의 주문과 결제를 매장의 재고·발주 관리에 연결한 키오스크.",
     category: "키오스크 시스템",
     type: "Team",
     dates: "2025.09.01 — 2025.12.01",
     status: "completed",
     visible: true,
-    tech: ["React Native", "Expo", "Express", "PostgreSQL"],
+    contribution:
+      "관리자 웹과 Express API를 연동하고, 레시피에 따른 재고 차감과 발주 추천, 매출 조회 기능을 구현했습니다.",
+    tech: ["React Native", "Expo", "React", "Express", "Prisma", "PostgreSQL", "Jest"],
     images: [],
-    features: [
+    features: implementedFeatures([
+      "메뉴별로 가장 먼저 소진되는 재료를 기준으로 판매 가능 수량을 계산하고 Jest로 검증",
+      "결제 후 주문번호와 함께 재고 변동 이력을 저장해 어떤 주문에서 재료를 얼마나 썼는지 추적",
+      "날씨 예보와 매장 재고로 발주할 재료를 추천하고 공급업체의 포장 단위에 맞춰 발주 수량 계산",
+    ]),
+    issues: [
       {
-        title: "키오스크 애플리케이션과 관리자 웹",
-        status: "확인 전",
-        owner: "팀",
+        title: "레시피와 재고의 단위가 다를 때",
+        problem: "주문 수량에 맞춰 재료를 정확하게 차감해야 했습니다.",
+        cause: "같은 재료도 레시피에 적힌 단위와 매장에서 재고를 관리하는 단위가 달랐습니다.",
+        solution:
+          "결제가 완료되면 메뉴 하나에 들어가는 재료의 양을 재고 단위로 환산한 뒤 주문 수량을 곱해 차감했습니다.",
       },
     ],
     architecture:
@@ -137,26 +159,27 @@ export const projects: Project[] = [
   {
     slug: "dealbridge",
     title: "DealBridge",
-    summary: "업종·품목·지역으로 거래처를 찾고 업체 간 1:1 대화를 시작하는 B2B 서비스.",
+    summary: "업종·품목·지역으로 거래처를 찾고 업체끼리 1:1로 대화하는 B2B 서비스.",
     category: "B2B 거래처 탐색",
     type: "Team",
     teamSize: 4,
-    dates: "2026.11 — 진행 중",
+    dates: "2026.12.01 — 진행 중",
     status: "in-progress",
     visible: true,
-    contribution: "국세청 API로 사업자 정보를 검증하고, 검증을 통과하면 계정과 업체 정보를 함께 저장하도록 구현했습니다. 세션 로그인과 채팅 소켓의 인증 처리를 맡았고, 메인에는 신규 업체 4곳을, 업체 상세에는 신고·차단 기능을 추가했습니다.",
+    contribution:
+      "국세청 API를 연동한 회원가입과 Spring Security 기반 세션 인증을 구현하고, 채팅 연결과 업체 신고·차단 기능을 맡았습니다.",
     tech: ["React", "Java", "Spring Boot", "Spring Security", "JPA", "MySQL", "WebSocket", "STOMP"],
     images: [],
     role: "4인 팀에서 인증, React 공통 기반, 채팅 소켓 연결과 보안을 맡았습니다. 회원가입·로그인 화면과 API를 연결했고, 메인 페이지의 신규 업체 목록과 업체 상세의 신고·차단 기능을 프론트엔드부터 서버까지 구현했습니다.",
-    features: [
-      { title: "사업자 가입 — 국세청에서 사업자번호·대표자명·개업일자와 영업 상태를 확인한 뒤 계정과 업체를 한 트랜잭션으로 저장", status: "구현", owner: "본인" },
-      { title: "세션 인증 — 로그인 후 인증 정보를 세션에 저장하고 React에서 내 정보 API로 로그인 상태 복원", status: "구현", owner: "본인" },
-      { title: "신규 업체 — 등록 시각 기준 최근 4곳을 조회해 메인에 표시하고, 목록이 비거나 조회에 실패한 경우를 구분", status: "구현", owner: "본인" },
-      { title: "업체 신고 — 상세 화면에서 신고 사유와 설명을 접수하고, 서버에서 자기 업체에 대한 신고를 거부", status: "구현", owner: "본인" },
-      { title: "업체 차단 — 상대 업체의 차단 상태 조회·차단·해제를 연결하고 이미 차단한 업체에 대한 중복 요청 처리", status: "구현", owner: "본인" },
-    ],
+    features: implementedFeatures([
+      "영업 상태를 조회하고 사업자등록번호·대표자명·개업일자가 일치하면 계정과 업체 정보를 한 트랜잭션으로 저장",
+      "API별 접근 권한과 CSRF 검증을 설정하고 공통 예외 처리기로 입력 오류 응답 형식 통일",
+      "로그인한 사용자 정보로 채팅 송신자를 식별하고 STOMP에서 사용자별 메시지 큐 설정",
+      "React 신고 폼과 차단·해제 버튼을 API에 연결하고 처리 결과를 업체 상세 화면에 반영",
+    ]),
     architecture: "React의 AuthContext와 공통 API 클라이언트에서 인증 상태를 관리합니다. 채팅 전송 모듈은 STOMP 연결 전에 CSRF 토큰을 받아 연결 헤더에 넣고 사용자 전용 메시지 큐를 구독합니다. Spring Security에서 연결·전송·구독에 로그인 권한을 적용했습니다.",
-    decisions: "신규 업체 목록은 등록 시각을 내림차순으로 정렬하고, 등록 시각이 같으면 업체 ID가 큰 순서로 최대 4곳을 조회합니다. 같은 시각에 여러 업체가 가입해도 메인 화면의 노출 순서가 일정합니다.",
+    decisions:
+      "메인에는 최근 가입한 업체 4곳을 보여줍니다. 가입 시각이 같을 때는 업체 ID가 큰 순서로 정렬해 조회할 때마다 순서가 바뀌지 않도록 했습니다.",
   },
 ];
 export const published = projects.filter((project) => project.visible);

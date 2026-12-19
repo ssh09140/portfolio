@@ -16,7 +16,7 @@ export default function Resume() {
     <article className={s.resume}>
       <div className={s.sectionHead}>
         <h1>Resume.</h1>
-        <div className={s.resumeActions}>
+        <div className={s.resumeActions}>loc
           <button className={s.inline} onClick={() => window.print()}>
             <Printer size={16} />
             인쇄 / PDF 저장
@@ -65,8 +65,11 @@ export default function Resume() {
               </h3>
               <small>
                 {p.dates} · {p.type}
+                {p.teamSize && ` · ${p.teamSize}인`}
               </small>
-              <p>{p.summary}</p>
+              <p>
+                {p.summary} {p.contribution}
+              </p>
               <small>{p.tech.join(" · ")}</small>
             </div>
           ))}

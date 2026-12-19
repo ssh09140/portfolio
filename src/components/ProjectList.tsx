@@ -1,9 +1,24 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { published, type ProjectType } from "../data/projects";
+import { published, type Feature, type ProjectType } from "../data/projects";
 import { ProjectLinks, Tags } from "./Common";
 import Gallery from "./Gallery";
 import s from "../styles/Site.module.css";
+
+function ProjectFeatures({ features }: { features: Feature[] }) {
+  const implemented = features.filter(
+    (feature) => feature.owner === "본인" && feature.status === "구현",
+  );
+  if (!implemented.length) return null;
+  return (
+    <ul className={s.features} aria-label="직접 구현한 기능">
+      {implemented.map(({ title }) => (
+        <li key={title}>{title}</li>
+      ))}
+    </ul>
+  );
+}
+
 export default function ProjectList() {
   const [filter, setFilter] = useState<ProjectType | "All">("All");
   const shown = published.filter((p) => filter === "All" || p.type === filter);
@@ -49,6 +64,7 @@ export default function ProjectList() {
             <div className={s.projectBody}>
               <p className={s.projectLead}>{p.summary}</p>
               {p.contribution && <p>{p.contribution}</p>}
+              <ProjectFeatures features={p.features} />
               {p.issues?.map((issue) => (
                 <div key={issue.title}>
                   <h4>{issue.title}</h4>
@@ -63,7 +79,7 @@ export default function ProjectList() {
               )}
               {p.aiUsage && (
                 <div>
-                  <h4>기획과 설계에 AI를 활용한 과정</h4>
+                  <h4>AI 활용과 테스트</h4>
                   <p>{p.aiUsage}</p>
                 </div>
               )}

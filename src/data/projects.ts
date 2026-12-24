@@ -42,6 +42,47 @@ export interface Project {
 }
 export const projects: Project[] = [
   {
+    slug: "dealbridge",
+    title: "DealBridge",
+    summary: "업종·품목·지역으로 거래처를 찾고 업체끼리 1:1로 대화하는 B2B 서비스.",
+    category: "B2B 거래처 탐색",
+    type: "Team",
+    teamSize: 4,
+    dates: "2026.12.01 — 2026.12.20",
+    status: "completed",
+    visible: true,
+    contribution:
+      "국세청 API를 연동한 회원가입과 Spring Security 기반 세션 인증을 구현하고, 채팅 연결과 업체 신고·차단 기능을 맡았습니다.",
+    tech: ["React", "Java", "Spring Boot", "Spring Security", "JPA", "MySQL", "WebSocket", "STOMP"],
+    images: [
+      {
+        src: "/images/projects/dealbridge/home.jpg",
+        alt: "DealBridge의 품목 검색창과 거래처 연결 안내가 있는 홈 화면",
+        caption: "DealBridge 홈",
+      },
+      {
+        src: "/images/projects/dealbridge/search.jpg",
+        alt: "산업 분야, 품목, 지역, 거래 유형과 납품 방식으로 거래처를 찾는 화면",
+        caption: "거래처 검색 필터",
+      },
+      {
+        src: "/images/projects/dealbridge/signup.jpg",
+        alt: "사업자등록번호, 대표자명과 개업일자를 입력하는 회원가입 2단계 화면",
+        caption: "회원가입 · 업체 정보",
+      },
+    ],
+    role: "4인 팀에서 인증, React 공통 기반, 채팅 소켓 연결과 보안을 맡았습니다. 회원가입·로그인 화면과 API를 연결했고, 메인 페이지의 신규 업체 목록과 업체 상세의 신고·차단 기능을 프론트엔드부터 서버까지 구현했습니다.",
+    features: implementedFeatures([
+      "영업 상태를 조회하고 사업자등록번호·대표자명·개업일자가 일치하면 계정과 업체 정보를 한 트랜잭션으로 저장",
+      "API별 접근 권한과 CSRF 검증을 설정하고 공통 예외 처리기로 입력 오류 응답 형식 통일",
+      "로그인한 사용자 정보로 채팅 송신자를 식별하고 STOMP에서 사용자별 메시지 큐 설정",
+      "React 신고 폼과 차단·해제 버튼을 API에 연결하고 처리 결과를 업체 상세 화면에 반영",
+    ]),
+    architecture: "React의 AuthContext와 공통 API 클라이언트에서 인증 상태를 관리합니다. 채팅 전송 모듈은 STOMP 연결 전에 CSRF 토큰을 받아 연결 헤더에 넣고 사용자 전용 메시지 큐를 구독합니다. Spring Security에서 연결·전송·구독에 로그인 권한을 적용했습니다.",
+    decisions:
+      "메인에는 최근 가입한 업체 4곳을 보여줍니다. 가입 시각이 같을 때는 업체 ID가 큰 순서로 정렬해 조회할 때마다 순서가 바뀌지 않도록 했습니다.",
+  },
+  {
     slug: "deskpick",
     title: "DeskPick",
     summary:
@@ -94,7 +135,7 @@ export const projects: Project[] = [
   },
   {
     slug: "teample",
-    title: "Teample",
+    title: "Teampl",
     summary:
       "대학 팀 프로젝트의 과제와 일정, 채팅, 공유 자료를 한곳에서 관리하는 협업 서비스.",
     category: "팀 협업",
@@ -105,7 +146,23 @@ export const projects: Project[] = [
     contribution:
       "실시간 채팅과 공유 자료실을 만들고, 메시지·과제·파일을 한 번에 검색할 수 있도록 구현했습니다.",
     tech: ["React", "Express", "Socket.IO", "Prisma", "PostgreSQL", "KT Cloud", "Docker", "Nginx"],
-    images: [],
+    images: [
+      {
+        src: "/images/projects/teample/chat.png",
+        alt: "메시지별 미열람 인원과 팀원의 접속 상태, 입력 중 표시가 보이는 Teampl 채팅방",
+        caption: "실시간 팀 채팅",
+      },
+      {
+        src: "/images/projects/teample/drive.png",
+        alt: "폴더와 파일별로 업로드한 팀원을 확인하고 파일을 일괄 다운로드할 수 있는 자료실",
+        caption: "공유 자료실",
+      },
+      {
+        src: "/images/projects/teample/search.png",
+        alt: "‘최종 발표’ 검색 결과를 할 일, 메시지, 자료로 나눠 보여주는 화면",
+        caption: "통합 검색",
+      },
+    ],
     features: implementedFeatures([
       "채팅방에서 각 팀원이 마지막으로 읽은 메시지 ID를 기록해 메시지별 미열람 인원 계산",
       "Multer로 받은 파일은 KT Cloud Object Storage에 저장하고 원본 파일명, 업로더, 저장 경로는 PostgreSQL에서 관리",
@@ -138,7 +195,23 @@ export const projects: Project[] = [
     contribution:
       "관리자 웹과 Express API를 연동하고, 레시피에 따른 재고 차감과 발주 추천, 매출 조회 기능을 구현했습니다.",
     tech: ["React Native", "Expo", "React", "Express", "Prisma", "PostgreSQL", "Jest"],
-    images: [],
+    images: [
+      {
+        src: "/images/projects/kiosk/availability.png",
+        alt: "아메리카노 40잔, 초코 라떼 8잔 등 메뉴별 가격과 판매 가능 수량이 표시된 상품 관리 화면",
+        caption: "메뉴별 판매 가능 수량",
+      },
+      {
+        src: "/images/projects/kiosk/inventory.png",
+        alt: "결제 후 남은 원두 0.76kg, 우유 3.6L 등 재료별 재고와 부족·주의·충분 상태를 보여주는 화면",
+        caption: "결제 후 재고 현황",
+      },
+      {
+        src: "/images/projects/kiosk/restock.png",
+        alt: "눈 예보와 현재 재고를 반영해 원두 3팩과 우유 2팩을 추천하고 예상 배송일을 보여주는 화면",
+        caption: "날씨 기반 발주 추천",
+      },
+    ],
     features: implementedFeatures([
       "메뉴별로 가장 먼저 소진되는 재료를 기준으로 판매 가능 수량을 계산하고 Jest로 검증",
       "결제 후 주문번호와 함께 재고 변동 이력을 저장해 어떤 주문에서 재료를 얼마나 썼는지 추적",
@@ -155,31 +228,6 @@ export const projects: Project[] = [
     ],
     architecture:
       "React Native·Expo 앱과 관리자 웹, Express 서버, PostgreSQL로 구성했습니다.",
-  },
-  {
-    slug: "dealbridge",
-    title: "DealBridge",
-    summary: "업종·품목·지역으로 거래처를 찾고 업체끼리 1:1로 대화하는 B2B 서비스.",
-    category: "B2B 거래처 탐색",
-    type: "Team",
-    teamSize: 4,
-    dates: "2026.12.01 — 진행 중",
-    status: "in-progress",
-    visible: true,
-    contribution:
-      "국세청 API를 연동한 회원가입과 Spring Security 기반 세션 인증을 구현하고, 채팅 연결과 업체 신고·차단 기능을 맡았습니다.",
-    tech: ["React", "Java", "Spring Boot", "Spring Security", "JPA", "MySQL", "WebSocket", "STOMP"],
-    images: [],
-    role: "4인 팀에서 인증, React 공통 기반, 채팅 소켓 연결과 보안을 맡았습니다. 회원가입·로그인 화면과 API를 연결했고, 메인 페이지의 신규 업체 목록과 업체 상세의 신고·차단 기능을 프론트엔드부터 서버까지 구현했습니다.",
-    features: implementedFeatures([
-      "영업 상태를 조회하고 사업자등록번호·대표자명·개업일자가 일치하면 계정과 업체 정보를 한 트랜잭션으로 저장",
-      "API별 접근 권한과 CSRF 검증을 설정하고 공통 예외 처리기로 입력 오류 응답 형식 통일",
-      "로그인한 사용자 정보로 채팅 송신자를 식별하고 STOMP에서 사용자별 메시지 큐 설정",
-      "React 신고 폼과 차단·해제 버튼을 API에 연결하고 처리 결과를 업체 상세 화면에 반영",
-    ]),
-    architecture: "React의 AuthContext와 공통 API 클라이언트에서 인증 상태를 관리합니다. 채팅 전송 모듈은 STOMP 연결 전에 CSRF 토큰을 받아 연결 헤더에 넣고 사용자 전용 메시지 큐를 구독합니다. Spring Security에서 연결·전송·구독에 로그인 권한을 적용했습니다.",
-    decisions:
-      "메인에는 최근 가입한 업체 4곳을 보여줍니다. 가입 시각이 같을 때는 업체 ID가 큰 순서로 정렬해 조회할 때마다 순서가 바뀌지 않도록 했습니다.",
   },
 ];
 export const published = projects.filter((project) => project.visible);

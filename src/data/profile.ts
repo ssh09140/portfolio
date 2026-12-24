@@ -83,7 +83,7 @@ export const skills: { group: string; items: Skill[] }[] = [
   },
   {
     group: "Infrastructure",
-    items: ["Docker", "Cloudflare Pages", "KT Cloud"].map((name) => ({ name })),
+    items: ["Docker", "AWS", "Cloudflare Pages", "KT Cloud"].map((name) => ({ name })),
   },
   {
     group: "Tools",

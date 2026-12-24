@@ -25,7 +25,11 @@ export const profile = {
 export const education: Entry[] = [
   {
     title: "KH정보교육원 AX · React & Spring 풀스택 웹 개발자 양성과정",
-    date: "2026.12.23 수료 예정",
+    date: "2026.07.08 — 2026.12.23 수료",
+  },
+  {
+    title: "KH정보교육원 데이터 분석 모델링 DBA의 첫걸음 SQL 마스터하기",
+    date: "2026.06.11 — 2026.07.08 수료",
   },
 ];
 export const experience: Entry[] = [];

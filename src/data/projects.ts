@@ -52,8 +52,11 @@ export const projects: Project[] = [
     status: "completed",
     visible: true,
     contribution:
-      "국세청 API를 연동한 회원가입과 Spring Security 기반 세션 인증을 구현하고, 채팅 연결과 업체 신고·차단 기능을 맡았습니다.",
-    tech: ["React", "Java", "Spring Boot", "Spring Security", "JPA", "MySQL", "WebSocket", "STOMP"],
+      "국세청 API를 연동한 회원가입과 Spring Security 기반 세션 인증을 구현하고, 채팅 연결과 업체 신고·차단 기능을 맡았습니다. Docker Compose로 React 프론트엔드와 Spring Boot API, MySQL을 AWS EC2 인스턴스 한 대에 배포했습니다.",
+    tech: [
+      "React", "Java", "Spring Boot", "Spring Security", "JPA", "MySQL",
+      "WebSocket", "STOMP", "Docker Compose", "AWS EC2",
+    ],
     images: [
       {
         src: "/images/projects/dealbridge/home.jpg",
@@ -81,6 +84,7 @@ export const projects: Project[] = [
     architecture: "React의 AuthContext와 공통 API 클라이언트에서 인증 상태를 관리합니다. 채팅 전송 모듈은 STOMP 연결 전에 CSRF 토큰을 받아 연결 헤더에 넣고 사용자 전용 메시지 큐를 구독합니다. Spring Security에서 연결·전송·구독에 로그인 권한을 적용했습니다.",
     decisions:
       "메인에는 최근 가입한 업체 4곳을 보여줍니다. 가입 시각이 같을 때는 업체 ID가 큰 순서로 정렬해 조회할 때마다 순서가 바뀌지 않도록 했습니다.",
+    links: { demo: "http://13.210.135.51" },
   },
   {
     slug: "deskpick",

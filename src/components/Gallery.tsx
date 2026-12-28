@@ -1,9 +1,15 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, X, Expand } from "lucide-react";
 import { type Shot } from "../data/projects";
 import s from "../styles/Site.module.css";
 
-export default function Gallery({ images }: { images: Shot[] }) {
+export default function Gallery({
+  images,
+  coverAction,
+}: {
+  images: Shot[];
+  coverAction?: ReactNode;
+}) {
   const captionId = useId();
   const [index, setIndex] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -14,7 +20,7 @@ export default function Gallery({ images }: { images: Shot[] }) {
       if (node?.open) node.close();
     };
   }, []);
-  if (!images.length) return null;
+  if (!images.length) return coverAction ?? null;
   const current = images[index] || images[0];
   const step = (direction: number) =>
     setIndex((i) => (i + direction + images.length) % images.length);
@@ -22,20 +28,22 @@ export default function Gallery({ images }: { images: Shot[] }) {
     <div>
       <div className={s.thumbs}>
         {images.map((shot, i) => (
-          <button
-            key={shot.src}
-            onClick={(e) => {
-              opener.current = e.currentTarget;
-              setIndex(i);
-              dialog.current?.showModal();
-            }}
-          >
-            <img loading="lazy" src={shot.src} alt={shot.alt} />
-            <span>
-              {shot.caption}
-              <Expand size={15} />
-            </span>
-          </button>
+          <div key={shot.src}>
+            <button
+              onClick={(e) => {
+                opener.current = e.currentTarget;
+                setIndex(i);
+                dialog.current?.showModal();
+              }}
+            >
+              <img loading="lazy" src={shot.src} alt={shot.alt} />
+              <span>
+                {shot.caption}
+                <Expand size={15} />
+              </span>
+            </button>
+            {i === 0 && coverAction}
+          </div>
         ))}
       </div>
       <dialog

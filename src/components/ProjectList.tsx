@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { published, type Feature, type ProjectType } from "../data/projects";
-import { ProjectLinks, Tags } from "./Common";
+import { ProjectDemo, ProjectLinks, Tags } from "./Common";
 import Gallery from "./Gallery";
 import s from "../styles/Site.module.css";
 
@@ -59,7 +59,7 @@ export default function ProjectList() {
                 {p.teamSize && ` · ${p.teamSize}인`} · {p.dates}
               </p>
               <h3 id={"title-" + p.slug}>{p.title}</h3>
-              {p.images.length > 0 && <Gallery images={p.images} />}
+              <Gallery images={p.images} coverAction={<ProjectDemo project={p} />} />
             </div>
             <div className={s.projectBody}>
               <p className={s.projectLead}>{p.summary}</p>

@@ -383,7 +383,7 @@
 .thumbs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px;
+  gap: 10px;
 }
 .detailCover {
   margin-bottom: 30px;
@@ -406,13 +406,31 @@
   margin-top: 18px;
 }
 .thumbs button {
+  display: block;
+  width: 100%;
   text-align: left;
+  cursor: zoom-in;
 }
-.thumbs button:first-child {
+.thumbs > div:first-child {
   grid-column: 1 / -1;
 }
-.thumbs {
-  gap: 10px;
+.demoLink {
+  display: flex;
+  justify-content: space-between;
+  min-height: 50px;
+  margin-bottom: 6px;
+  padding-inline: 18px;
+  font-size: 1rem;
+  font-weight: 650;
+  transition: background-color 0.2s;
+}
+.demoLink:hover,
+.demoLink:focus-visible {
+  background-color: color-mix(in srgb, var(--ink) 86%, var(--bg));
+  filter: none;
+}
+.demoLink:is(:hover, :focus-visible) svg {
+  transform: translate(3px, -3px);
 }
 .thumbs img {
   width: 100%;

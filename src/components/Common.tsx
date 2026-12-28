@@ -48,10 +48,25 @@ export function External({ url, label }: { url?: string; label: string }) {
     </a>
   ) : null;
 }
+export function ProjectDemo({ project }: { project: Project }) {
+  const href = safeUrl(project.links?.demo);
+  if (!href) return null;
+  return (
+    <a
+      className={`${s.primary} ${s.demoLink}`}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${project.title} 바로가기 (새 탭)`}
+    >
+      {project.title} 바로가기
+      <ArrowUpRight size={20} aria-hidden="true" />
+    </a>
+  );
+}
 export function ProjectLinks({ project }: { project: Project }) {
   const items = [
     ["GitHub", project.links?.github],
-    ["Live Demo", project.links?.demo],
     ["API", project.links?.api],
     ["Docs", project.links?.docs],
   ] as const;
